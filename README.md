@@ -72,9 +72,9 @@
 ```bash
 mkdir -p out
 javac -encoding UTF-8 -d out src/*.java
-java -cp out Demo                          # короткая демонстрация модели
-java -cp out Main                          # интерактивное консольное меню
-java -cp out Main --echo < run-input.txt   # то же меню, ввод из файла
+java -cp out Demo                          
+java -cp out Main                          
+java -cp out Main --echo < run-input.txt   
 ```
 
 ## Результат выполнения
