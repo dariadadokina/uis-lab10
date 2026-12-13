@@ -1,0 +1,16 @@
+sequenceDiagram
+actor U as Научный сотрудник
+participant r as :ResearchAssociate
+participant p as :Project
+participant pt as :Participation
+U->>r: joinProject(p, hours)
+r->>p: getState()
+p-->>r: ProjectState
+alt состояние не FINISHED
+  r->>pt: «create» Participation(r, p, hours)
+  r->>p: addParticipation(pt)
+  r->>r: addParticipation(pt)
+  r-->>U: pt
+else проект завершён
+  r-->>U: IllegalStateException
+end

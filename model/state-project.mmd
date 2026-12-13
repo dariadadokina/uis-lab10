@@ -1,0 +1,7 @@
+stateDiagram-v2
+[*] --> PLANNED : new Project(...)
+PLANNED --> ACTIVE : begin()
+ACTIVE --> FINISHED : finish()
+PLANNED --> PLANNED : addParticipation(p)
+ACTIVE --> ACTIVE : addParticipation(p)
+FINISHED --> [*]

@@ -1,0 +1,8 @@
+sequenceDiagram
+actor A as Сотрудник отдела кадров
+participant l as :Lecturer
+participant c as :Course
+A->>l: addCourse(c)
+l->>c: addLecturer(l)
+c-->>l: 
+l-->>A: 

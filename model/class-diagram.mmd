@@ -1,0 +1,107 @@
+classDiagram
+direction TB
+class University {
+  -String name
+  +University(String name)
+  +addFaculty(Faculty f) void
+  +addEmployee(Employee e) void
+  +getEmployeeCount() int
+  +printInfo() void
+}
+class Faculty {
+  -String name
+  +Faculty(String name)
+  +addInstitute(Institute i) void
+  +setDean(Employee dean) void
+  +getDean() Employee
+  +getName() String
+  +printInfo() void
+}
+class Institute {
+  -String name
+  -String address
+  +Institute(String name, String address)
+  +addResearcher(ResearchAssociate r) void
+  +getName() String
+  +printInfo() void
+}
+class Employee {
+  <<abstract>>
+  -int ssNo
+  -String name
+  -String email
+  -int counter$
+  +Employee(int ssNo, String name, String email)
+  +getRole()* String
+  +printInfo() void
+  +getCounter()$ int
+  +getSsNo() int
+  +getName() String
+  +getEmail() String
+  +getLedFaculty() Faculty
+  ~setLedFaculty(Faculty f) void
+}
+class AdministrativeEmployee {
+  +getRole() String
+}
+class ResearchAssociate {
+  -String fieldOfStudy
+  +attachToInstitute(Institute i) void
+  +joinProject(Project p, int hours) Participation
+  +addParticipation(Participation p) void
+  +getFieldOfStudy() String
+  +getInstitutes() List~Institute~
+  +getRole() String
+  +printInfo() void
+}
+class Lecturer {
+  +addCourse(Course c) void
+  +getRole() String
+  +printInfo() void
+}
+class Course {
+  -int id
+  -String name
+  -float weeklyHours
+  +addLecturer(Lecturer l) void
+  +getId() int
+  +getName() String
+  +printInfo() void
+}
+class Project {
+  -String name
+  -LocalDate startDate
+  -LocalDate endDate
+  -ProjectState state
+  +begin() void
+  +finish() void
+  +getState() ProjectState
+  +getName() String
+  +addParticipation(Participation p) void
+  +printInfo() void
+}
+class Participation {
+  -int hours
+  +Participation(ResearchAssociate r, Project p, int hours)
+  +getResearcher() ResearchAssociate
+  +getProject() Project
+  +getHours() int
+}
+class ProjectState {
+  <<enumeration>>
+  PLANNED
+  ACTIVE
+  FINISHED
+}
+University "1" *-- "1..*" Faculty : consists of
+University "1" o-- "0..*" Employee : employs
+Faculty "1" *-- "1..*" Institute : divided into
+Employee "1" -- "0..1" Faculty : dean leads
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+ResearchAssociate "1..*" --o "1..*" Institute : works at
+Lecturer "1..*" -- "1..*" Course : teaches
+ResearchAssociate "1" -- "0..*" Participation
+Participation "0..*" -- "1" Project
+Project --> ProjectState
